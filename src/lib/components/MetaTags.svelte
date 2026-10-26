@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { myName } from "#lib/info.ts";
+	import { myName } from "#lib/info.js";
 	import { MetaTags, type MetaTagsProps } from "svelte-meta-tags";
 
 	interface Props extends Omit<MetaTagsProps, "titleTemplate"> {

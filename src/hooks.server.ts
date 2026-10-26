@@ -1,5 +1,5 @@
 import { paraglideMiddleware } from "#lib/paraglide/server.js";
-import type { Theme } from "#lib/themes.ts";
+import type { Theme } from "#lib/themes.js";
 import { sequence, type Handle } from "@sveltejs/kit/hooks";
 
 const handleParaglide: Handle = ({ event, resolve }) =>
@@ -12,10 +12,16 @@ const handleParaglide: Handle = ({ event, resolve }) =>
 	});
 
 export const handleTheme: Handle = async ({ event, resolve }) => {
-	const theme = (event.cookies.get("theme") as Theme | undefined) ?? "dark";
+	const theme = event.cookies.get("theme") as Theme | undefined;
 
 	return await resolve(event, {
-		transformPageChunk: ({ html }) => html.replace("%theme%", theme),
+		transformPageChunk: ({ html }) => {
+			if (theme) {
+				return html.replace("%theme%", theme);
+			} else {
+				return html.replace(`data-theme="%theme%"`, "");
+			}
+		},
 	});
 };
 

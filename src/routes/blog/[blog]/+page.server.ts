@@ -20,7 +20,7 @@ export async function load({ params: { blog: blogSlug }, url: { origin } }) {
 	}
 
 	if (!blog_data) {
-		error(500, "Cannot fetch blog");
+		error(500, `Blog ${blogSlug} not found`);
 	}
 
 	// Added Partial so compiler won't complain

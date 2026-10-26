@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { HTMLAttributes } from "svelte/elements";
-	import { LangSelect, ThemeSelect } from "..";
+	import { LangSelect, ThemeToggle } from "..";
 
 	type Props = Omit<HTMLAttributes<EventTarget>, "children">;
 
@@ -9,7 +9,7 @@
 
 <div class="toggles" {...props}>
 	<LangSelect />
-	<ThemeSelect />
+	<ThemeToggle />
 </div>
 
 <style lang="scss">

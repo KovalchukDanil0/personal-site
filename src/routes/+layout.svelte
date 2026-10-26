@@ -3,16 +3,30 @@
 	// Make the public chat
 
 	import { Aside, Footer, Header, Separator } from "#components";
-	import { setCurrentYear, setIsBot, setTheme } from "#lib/context.ts";
-	import "#styles";
+	import { setCurrentYear, setIsBot, setTheme } from "#lib/context.js";
+	import "#styles/_index.scss";
 	import { onNavigate } from "$app/navigation";
+	import { MediaQuery } from "svelte/reactivity";
 
 	let { children, data } = $props();
 	let { currentYear, theme, isBot, scrollWidth } = $derived(data);
 
-	setCurrentYear(() => currentYear);
-	setTheme(() => theme);
-	setIsBot(() => isBot);
+	const isThemeSet = Boolean(theme);
+	const colorScheme = new MediaQuery("prefers-color-scheme: dark");
+	let themePrefers = $derived(colorScheme.current);
+
+	setCurrentYear(currentYear);
+
+	let themeState = $state<App.ThemeState>({ value: () => theme });
+	setTheme(themeState);
+
+	setIsBot(isBot);
+
+	$effect(() => {
+		if (!isThemeSet) {
+			theme = themePrefers ? "dark" : "light";
+		}
+	});
 
 	onNavigate(({ complete, shallow }) => {
 		if (shallow || !document.startViewTransition) {
@@ -63,6 +77,7 @@
 		flex-direction: column;
 		padding: 0 20px;
 		width: 100%;
+		gap: 24px;
 	}
 
 	main {
@@ -73,43 +88,5 @@
 		z-index: 50;
 
 		flex: 1 1 auto;
-	}
-
-	@keyframes fade-in {
-		from {
-			opacity: 0;
-		}
-	}
-
-	@keyframes fade-out {
-		to {
-			opacity: 0;
-		}
-	}
-
-	@keyframes slide-from-right {
-		from {
-			transform: translateX(30px);
-		}
-	}
-
-	@keyframes slide-to-left {
-		to {
-			transform: translateX(-30px);
-		}
-	}
-
-	:root {
-		&::view-transition-old(root) {
-			animation:
-				90ms cubic-bezier(0.4, 0, 1, 1) both fade-out,
-				300ms cubic-bezier(0.4, 0, 0.2, 1) both slide-to-left;
-		}
-
-		&::view-transition-new(root) {
-			animation:
-				210ms cubic-bezier(0, 0, 0.2, 1) 90ms both fade-in,
-				300ms cubic-bezier(0.4, 0, 0.2, 1) both slide-from-right;
-		}
 	}
 </style>

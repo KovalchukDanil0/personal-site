@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getCurrentYear, getTheme } from "#lib/context.ts";
-	import { myName } from "#lib/info.ts";
+	import { getCurrentYear } from "#lib/context.js";
+	import { myName } from "#lib/info.js";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { slide } from "svelte/transition";
 	import { Badge } from ".";
@@ -11,9 +11,6 @@
 
 	let showStatus = $state(false);
 	let statusTimeout: NodeJS.Timeout | null = null;
-
-	let theme = getTheme();
-	let themeDark = theme() === "dark";
 
 	let currentYear = getCurrentYear();
 </script>
@@ -37,7 +34,7 @@
 >
 	<div class="site-name">
 		<p>
-			© {currentYear()}
+			© {currentYear}
 			{myName}
 		</p>
 
@@ -54,7 +51,7 @@
 		/>
 
 		<Badge
-			src="https://storage.ko-fi.com/cdn/kofi{themeDark ? '1' : '6'}.png?v=1"
+			src="https://storage.ko-fi.com/cdn/kofi6.png?v=1"
 			href="https://ko-fi.com/T8M627428N"
 			alt="Buy me a coffee"
 		/>

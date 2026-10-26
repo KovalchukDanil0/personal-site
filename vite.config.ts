@@ -5,6 +5,7 @@ import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
 import { playwright } from "@vitest/browser-playwright";
 import browserslist from "browserslist";
 import { browserslistToTargets } from "lightningcss";
+import unpluginIcons from "unplugin-icons/vite";
 import { ViteImageOptimizer } from "vite-plugin-image-optimizer";
 import { defineConfig } from "vitest/config";
 
@@ -17,9 +18,11 @@ export default defineConfig({
 			preprocess: vitePreprocess(),
 		}),
 		ViteImageOptimizer(),
+		unpluginIcons({ compiler: "svelte" }),
 		paraglideVitePlugin({
 			project: "./project.inlang",
 			outdir: "./src/lib/paraglide",
+			emitTsDeclarations: true,
 			strategy: ["cookie", "preferredLanguage", "url", "baseLocale"],
 			urlPatterns: [
 				{
@@ -38,7 +41,6 @@ export default defineConfig({
 					],
 				},
 			],
-			emitTsDeclarations: true,
 		}),
 	],
 

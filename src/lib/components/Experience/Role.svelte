@@ -1,11 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
-	import { type RoleDetailsProps } from ".";
 	import { Link } from "..";
 
-	interface Props extends HTMLAttributes<EventTarget>, RoleDetailsProps {
+	interface Props extends HTMLAttributes<EventTarget> {
 		children: Snippet;
+		period: string;
+		position?: string;
+		link: { href: string; title: string };
 	}
 
 	let { children, position, period, link, ...restProps }: Props = $props();
@@ -18,7 +20,7 @@
 		<div class="primary">
 			<h3 class="title">{position}</h3>
 			{#if link}
-				<Link href={link} underline>{link}</Link>
+				<Link href={link.href} underline>{link.title}</Link>
 			{/if}
 		</div>
 
@@ -42,7 +44,10 @@
 		border-style: solid;
 		border-width: 2px;
 		border-color: var(--secondary-color);
-		transition: all 0.1s ease-out allow-discrete;
+		transition-property: transform, border-color, background-color;
+		transition-duration: 0.1s;
+		transition-timing-function: ease-out;
+		transition-behavior: allow-discrete;
 
 		&:hover {
 			transform: translateY(-2px);

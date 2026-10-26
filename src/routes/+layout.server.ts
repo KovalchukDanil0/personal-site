@@ -1,4 +1,4 @@
-import type { Theme } from "#lib/themes.ts";
+import type { Theme } from "#lib/themes.js";
 import { isbot } from "isbot";
 
 export function load({ cookies, request }) {

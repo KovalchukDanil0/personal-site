@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { getIsBot } from "#lib/context.ts";
+	import { getIsBot } from "#lib/context.js";
 	import { onMount } from "svelte";
 	import { fly } from "svelte/transition";
 
 	interface Props {
 		content: string[];
 		interval?: number;
-		isBot?: boolean;
 	}
 
 	let { interval = 2000, content }: Props = $props();
@@ -19,7 +18,7 @@
 	let currentWidth = $state<number>(108);
 
 	onMount(() => {
-		if (!isBot()) {
+		if (!isBot) {
 			setInterval(() => {
 				currentIndex = (currentIndex + 1) % content.length;
 			}, interval);
@@ -51,7 +50,9 @@
 		position: relative;
 		display: inline-block;
 
-		transition: width 400ms ease;
+		transition-property: width;
+		transition-duration: 400ms;
+		transition-timing-function: ease;
 	}
 
 	.content {

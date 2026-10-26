@@ -1,34 +1,30 @@
 @use "variables" as v;
 
 :root {
-	--primary-color: #{v.$primary-color-light};
-	--secondary-color: #{v.$tertiary-color-light};
-	--tertiary-color: #{v.$secondary-color-light};
+	color-scheme: light dark;
 
-	--text-color: #{v.$text-color-dark};
-	--text-color-inverted: #{v.$text-color-light};
-
-	--background-color: #{v.$background-color-light};
-	--button-text-color: #{v.$text-color-dark};
-	--button-background-color: #{v.$background-color-light};
-
-	--leaflet-background-color: v.$background-color-light;
-	--leaflet-filter: none;
+	&[data-theme="light"] {
+		color-scheme: light;
+	}
 
 	&[data-theme="dark"] {
-		--primary-color: #{v.$primary-color-dark};
-		--secondary-color: #{v.$tertiary-color-dark};
-		--tertiary-color: #{v.$secondary-color-dark};
-
-		--text-color: #{v.$text-color-light};
-		--text-color-inverted: #{v.$text-color-dark};
-
-		--background-color: #{v.$background-color-dark};
-		--button-text-color: #{v.$text-color-light};
-		--button-background-color: #{v.$background-color-dark};
-
-		--leaflet-background-color: v.$background-color-dark;
-		--leaflet-filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3)
-			brightness(0.7);
+		color-scheme: dark;
 	}
+
+	--primary-color: light-dark(#{v.$primary-color-light}, #{v.$primary-color-dark});
+	--secondary-color: light-dark(#{v.$tertiary-color-light}, #{v.$tertiary-color-dark});
+	--tertiary-color: light-dark(#{v.$secondary-color-light}, #{v.$secondary-color-dark});
+
+	--text-color: light-dark(#{v.$text-color-dark}, #{v.$text-color-light});
+	--text-color-inverted: light-dark(#{v.$text-color-light}, #{v.$text-color-dark});
+
+	--background-color: light-dark(#{v.$background-color-light}, #{v.$background-color-dark});
+	--button-text-color: light-dark(#{v.$text-color-dark}, #{v.$text-color-light});
+	--button-background-color: light-dark(#{v.$background-color-light}, #{v.$background-color-dark});
+
+	--leaflet-background-color: light-dark(#{v.$background-color-light}, #{v.$background-color-dark});
+	--leaflet-filter: light-dark(
+		none,
+		brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3) brightness(0.7)
+	);
 }

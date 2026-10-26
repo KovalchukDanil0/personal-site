@@ -1,11 +1,19 @@
-declare namespace App {
-	interface BlogMetadataType {
-		title: string;
-		description: string;
-		date: Date;
-	}
+import "unplugin-icons/types/svelte";
 
-	interface BlogGlobType {
-		metadata: BlogMetadataType;
+declare global {
+	namespace App {
+		interface BlogMetadataType {
+			title: string;
+			description: string;
+			date: Date;
+		}
+
+		interface BlogGlobType {
+			metadata: BlogMetadataType;
+		}
+
+		export interface ThemeState {
+			value: () => Theme | undefined;
+		}
 	}
 }
