@@ -15,19 +15,13 @@
 	let currentIndex = $state(0);
 
 	let contentElement = $state<HTMLElement>();
-	let currentWidth = $state<number>(108);
+	let currentWidth = $derived.by(() => contentElement?.offsetWidth);
 
 	onMount(() => {
 		if (!isBot) {
 			setInterval(() => {
 				currentIndex = (currentIndex + 1) % content.length;
 			}, interval);
-		}
-	});
-
-	$effect(() => {
-		if (contentElement) {
-			currentWidth = contentElement.offsetWidth;
 		}
 	});
 </script>

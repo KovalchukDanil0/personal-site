@@ -15,8 +15,9 @@
 	// Equivalent to background-size: 200%
 	// Change this to whatever zoom level you want.
 	const zoom = 1;
-	let size = 0;
+
 	let initialWidth = $state<DOMRectReadOnly>();
+	let size = $derived.by(() => zoom * (initialWidth?.width ?? 0));
 
 	interface ImageStyles {
 		opacity: number;
@@ -24,16 +25,6 @@
 		filterBlur: number;
 	}
 	let image_styles = $state<ImageStyles>();
-
-	// On first render DOMRect is undefined so $effect is needed
-	$effect(() => {
-		if (!image_elm || !initialWidth) {
-			return;
-		}
-
-		size = zoom * initialWidth.width;
-		console.log(size);
-	});
 </script>
 
 <svelte:window

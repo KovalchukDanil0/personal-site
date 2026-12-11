@@ -18,18 +18,18 @@
 		had to handle the assets, music, and script on my own made me give it up pretty quickly.
 	</FlipCard>
 
-	<FlipCard frontTitle="Python on Mobile?" frontDescription>
+	<FlipCard frontTitle="Python on Mobile?" frontDescription="Test">
 		I had almost given up on it, but then I started learning Python programming right on my phone
 		during Computer Science class. During that time, I created numerous graphics using the "turtle"
 		module.
 	</FlipCard>
 
-	<FlipCard frontTitle frontDescription>
+	<FlipCard frontTitle="Test" frontDescription="Test">
 		While studying at the university's Faculty of Computer Science, I met people with whom I
 		developed native desktop software on C# as part of an exam assignment.
 	</FlipCard>
 
-	<FlipCard frontTitle frontDescription>
+	<FlipCard frontTitle="Test" frontDescription="Test">
 		The war broke out, and I moved to the Czech Republic - only to discover that I was addicted to
 		Full-Stack web development.
 	</FlipCard>

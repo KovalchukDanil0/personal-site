@@ -21,11 +21,15 @@
 	@use "#styles/variables" as v;
 
 	aside {
+		$margin: 16px;
+		$height: calc(100dvh - (2 * v.$body-padding) - $margin * 2);
+
 		position: sticky;
-		top: 0;
+		top: calc((100dvh - $height) / 2);
 		display: flex;
 		flex-direction: column;
-		height: calc(100dvh - (2 * v.$body-padding));
+		height: $height;
+		margin: $margin 0;
 
 		@include m.screen-small {
 			display: none;

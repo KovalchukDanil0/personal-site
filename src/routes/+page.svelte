@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { Experience, Link, MetaTags, Ticker } from "#components";
+	import { Experience, Link, MetaTags, Section, Ticker } from "#components";
 	import { email, github, linkedIn } from "#lib/info.js";
 	import { resolve } from "$app/paths";
 </script>
 
 <MetaTags description="Home Page description" />
 
-<section>
+<Section>
 	<h1 class="header">
 		Hey, I'm <Ticker content={["Danylo", "Dan", "Daniel", "Danil"]} /> !
 	</h1>
 
 	<p class="details">Software Engineer, based in Czech Republic, Prague</p>
-</section>
+</Section>
 
-<section>
+<Section>
 	<h2>About Me</h2>
 
 	<p>I enjoy coding fast-performing applications with a unique, quirky design.</p>
@@ -24,9 +24,9 @@
 		<Link href={linkedIn} variant="arrow-right" newTab>LinkedIn</Link>
 		<Link href="mailto:{email}" variant="arrow-right">Write an email</Link>
 	</div>
-</section>
+</Section>
 
-<section>
+<Section>
 	<h2>Experience</h2>
 
 	<Experience.Card>
@@ -75,21 +75,19 @@
 			</ul>
 		</Experience.Role>
 	</Experience.Card>
-</section>
+</Section>
 
-<section>
+<Section>
 	<h2>Projects</h2>
-</section>
+</Section>
 
-<section>
+<Section>
 	<h2>Skills</h2>
-</section>
+</Section>
 
 <Link href={resolve("/skills")}>See my skills</Link>
 
 <style lang="scss">
-	@use "#styles/mixins" as m;
-
 	.header {
 		display: inline-flex;
 		white-space: pre;
@@ -102,23 +100,9 @@
 		text-decoration-line: underline;
 	}
 
-	section {
+	.buttons {
 		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		align-items: start;
-		justify-content: space-evenly;
-		width: 100%;
-
-		:global(> p) {
-			margin: 0;
-			padding: 0;
-		}
-
-		> .buttons {
-			display: flex;
-			flex-direction: row;
-			gap: 1ch;
-		}
+		flex-direction: row;
+		gap: 1ch;
 	}
 </style>

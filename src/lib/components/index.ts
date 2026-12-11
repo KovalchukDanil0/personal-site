@@ -1,6 +1,6 @@
 export { default as Aside } from "./Aside.svelte";
 export { default as Badge } from "./Badge.svelte";
-export { Button, ThemeToggle, type ButtonProps } from "./Buttons";
+export { AudioButton, Button, ThemeToggle, type ButtonProps } from "./Buttons";
 export { CodeJourney } from "./CodeJourney";
 export { default as Experience } from "./Experience";
 export { default as FlipCard } from "./FlipCard.svelte";
@@ -11,6 +11,7 @@ export { default as Map } from "./Map.svelte";
 export { default as MetaTags } from "./MetaTags.svelte";
 export { Navigation } from "./Navigation";
 export { default as Option } from "./Option.svelte";
+export { default as Section } from "./Section.svelte";
 export { LangSelect, Select, type SelectProps } from "./Select";
 export { default as Separator } from "./Separator.svelte";
 export { Skills } from "./Skills";

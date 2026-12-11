@@ -34,20 +34,22 @@
 	@use "#styles/variables" as v;
 
 	.role {
-		position: relative;
 		display: flex;
 		flex-direction: column;
+		gap: 30px;
+
+		position: relative;
+		padding: 25px 30px;
 
 		border-radius: 10px;
-		padding: 10px;
 		border-width: 0;
 		border-style: solid;
 		border-width: 2px;
 		border-color: var(--secondary-color);
+
 		transition-property: transform, border-color, background-color;
 		transition-duration: 0.1s;
 		transition-timing-function: ease-out;
-		transition-behavior: allow-discrete;
 
 		&:hover {
 			transform: translateY(-2px);

@@ -43,5 +43,6 @@
 		justify-content: center;
 		align-content: center;
 		flex-wrap: nowrap;
+		gap: 1ch;
 	}
 </style>

@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { CodeJourney, MetaTags } from "#components";
+	import { CodeJourney, MetaTags, Section } from "#components";
 </script>
 
 <MetaTags title="About" />
 
 <h1>About</h1>
 
-<section>
+<Section>
 	<h2>Growing Through Code</h2>
 
 	<CodeJourney />
-</section>
+</Section>

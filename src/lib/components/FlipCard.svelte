@@ -44,20 +44,6 @@
 </button>
 
 <style lang="scss">
-	/*.card {
-
-		border-style: dashed;
-		border-width: 2px;
-		border-radius: 10px;
-		padding: 20px;
-		width: 25%;
-		text-align: center;
-
-		@include m.screen-small {
-			width: 100%;
-		}
-	}*/
-
 	@use "#styles/mixins" as m;
 
 	button.flip-card {
@@ -73,6 +59,10 @@
 			outline-offset: 5px;
 			outline-style: solid;
 			outline-color: var(--tertiary-color);
+		}
+
+		@include m.screen-small {
+			width: 100%;
 		}
 	}
 

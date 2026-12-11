@@ -6,6 +6,7 @@
 	import { setCurrentYear, setIsBot, setTheme } from "#lib/context.js";
 	import "#styles/_index.scss";
 	import { onNavigate } from "$app/navigation";
+	import { page } from "$app/state";
 	import { MediaQuery } from "svelte/reactivity";
 
 	let { children, data } = $props();
@@ -21,6 +22,8 @@
 	setTheme(themeState);
 
 	setIsBot(isBot);
+
+	let canonicalUrl = $derived(page.url.origin + page.url.pathname);
 
 	$effect(() => {
 		if (!isThemeSet) {
@@ -41,6 +44,10 @@
 		});
 	});
 </script>
+
+<svelte:head>
+	<link href={canonicalUrl} rel="canonical" />
+</svelte:head>
 
 <div class="layout">
 	<Header />
@@ -84,7 +91,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: 0.5rem;
+		gap: 36px;
 		z-index: 50;
 
 		flex: 1 1 auto;
