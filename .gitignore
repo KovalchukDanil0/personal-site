@@ -32,3 +32,4 @@ bun.lock
 /src/worker-configuration.d.ts
 package-lock.json
 /src/lib/supabase/database.types.ts
+.cloudflare
